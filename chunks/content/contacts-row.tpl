@@ -1,8 +1,8 @@
-{set $currIcon = 'file:chunks/icons/' ~ $icon ~ '-icon.tpl'}
-{set $classValue = $hasClassMod ? 'contacts__item_color_secondary' : $classMod}
+{set $currIcon = $icon ? 'file:chunks/icons/' ~ $icon ~ '-icon.tpl' : ''}
+{set $classValue = $hasClassMod ? 'contacts__item_color_secondary text-nowrap' : $classMod}
 {set $row}
     {include $currIcon}
-    {$hasClassMod ? '<span class="contacts__item-caption contacts__item-caption_hidden">' ~ $value ~ '</span>' : $value}
+    {$value}
 {/set}
 
 {if $isRow}

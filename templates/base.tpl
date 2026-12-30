@@ -23,109 +23,90 @@
     {$static.css}
 </head>
 <body{if $_modx->resource.id == 1} id="website"{/if}>
-    <div class="wrapper{if $_modx->resource.template | in : [6,3]} wrapper_type_bg{/if}">
-        <div class="wrapper__inner container">
-            <header class="header" itemprop="hasPart" itemscope itemtype="https://schema.org/WPHeader">
+    <div class="wrapper">
+        <header class="header" itemprop="hasPart" itemscope itemtype="https://schema.org/WPHeader">
+            <div class="header__row container">
                 {$_modx->getChunk('@FILE chunks/blocks/logo.tpl', [
                     'wrapperClass' => 'header__logo',
                     'isMainPage' => $is_main_page,
                     'classMod' => ''
                 ])}
+                <nav class="nav-wrapper js-nav">
+                    {'pdoMenu' | snippet: [
+                        'parents' => 0,
+                        'resources' => '-54',
+                        'level' => 1,
+                        'limit' => 0,
+                        'outerClass' => 'nav',
+                        'rowClass' => 'nav__item',
+                        'hereClass' => 'is-active',
+                        'tplOuter' => '@FILE chunks/nav/wrapper.tpl',
+                        'tpl' => '@FILE chunks/nav/nav-item.tpl',
+                        'tplInner' => '@FILE chunks/nav/dropdown-wrapper.tpl',
+                        'tplInnerRow' => '@FILE chunks/nav/dropdown-item.tpl',
+                        'isMainNav' => 1
+                    ]}
+                    <form class="search-form search-form_type_wrapper js-search">
+                        {$_modx->getChunk('@FILE chunks/form/search-row.tpl', ['isBtnToggler' => 1])}
+                    </form>
+                </nav>
+                <div class="header__contacts">
+                    <div class="contacts contacts_mb_none">
+                        {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
+                            'value' => $_modx->config.default_contacts_phone,
+                            'hasClassMod' => 1
+                        ])}
+                    </div>
+                </div>
                 <div class="header__social">
-                    <div class="social social_jc_end social_hidden">
+                    <div class="social social_dir_reverse social_hidden">
                         {set $social}
                         <button
-                            class="btn btn-primary js-modal-btn"
+                            class="btn btn-primary btn-sm js-nav-link"
                             type="button"
-                            data-target="form"
+                            data-href="#form"
                             data-title="Записаться, блок соц. сетей"
                         >
                             Записаться
                         </button>
-                        <a class="social__item" href="{'default_social_max' | config}" target="_blank" rel="nofollow">{include 'file:chunks/icons/max-icon.tpl'}</a>
+                        <a
+                            class="social__item"
+                            href="{'default_social_max' | config}"
+                            target="_blank"
+                            rel="nofollow"
+                        >
+                            {include 'file:chunks/icons/max-icon.tpl'}
+                        </a>
                         {/set}
                         {$social}
                     </div>
-                </div>
-                <div class="header__contacts">
-                    <button class="nav-toggler js-nav-toggler" data-target="js-nav" type="button">
+                    <button class="nav-toggler js-nav-toggler" data-target="js-nav" type="button" aria-expanded="true" aria-controls="nav-wrapper" aria-label="Открыть меню">
                         <span class="nav-toggler__show-icon">{include 'file:chunks/icons/nav-icon.tpl'}</span>
-                        <span class="nav-toggler__close-icon">{include 'file:chunks/icons/close-icon.tpl'}</span>
+                        <span class="nav-toggler__hide-icon">{include 'file:chunks/icons/close-icon.tpl'}</span>
                     </button>
-                    <div class="contacts contacts_type_list contacts_border_right">
-                        {set $phones = [$_modx->config.default_contacts_phone, $_modx->config.default_contacts_mobile]}
-                        {foreach $phones as $phones__item}
-                            {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
-                                'value' => $phones__item,
-                                'hasClassMod' => true,
-                                'icon' => 'phone'
-                            ])}
-                        {/foreach}
-                    </div>
-                    <div class="contacts contacts_type_list">
-                        {set $address}
-                        <span class="contacts__item-caption">
-                            {'default_contacts_subway' | config}<span class="contacts__item-address">{'default_contacts_address' | config}</span>
-                        </span>
-                        {/set}
-                        {foreach [
-                            0 => ['value' => $address, 'classMod' => 'contacts__item_color_secondary contacts__item_fs_sm', 'icon' => 'placemark'],
-                            1 => ['value' => $_modx->config.default_contacts_hours, 'classMod' => 'contacts__item_color_secondary', 'icon' => 'hours']
-                        ] as $address__item}
-                            {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
-                                'value' => $address__item.value,
-                                'hasClassMod' => false,
-                                'classMod' => $address__item.classMod,
-                                'icon' => $address__item.icon,
-                                'isRow' => true
-                            ])}
-                        {/foreach}
-                    </div>
                 </div>
-            </header>
+            </div>
+        </header>
 
-            <nav class="nav-wrapper js-nav">
-                {'pdoMenu' | snippet: [
-                    'parents' => 0,
-                    'resources' => '-54',
-                    'level' => 3,
-                    'limit' => 0,
-                    'outerClass' => 'nav',
-                    'rowClass' => 'nav__item',
-                    'hereClass' => 'is-active',
-                    'tplOuter' => '@FILE chunks/nav/wrapper.tpl',
-                    'tpl' => '@FILE chunks/nav/nav-item.tpl',
-                    'tplInner' => '@FILE chunks/nav/dropdown-wrapper.tpl',
-                    'tplInnerRow' => '@FILE chunks/nav/dropdown-item.tpl',
-                    'isMainNav' => 1
-                ]}
-                <form class="search-form search-form_hidden">
-                    {set $search}
-                    <button class="search-form__btn" type="button">{include 'file:chunks/icons/search-icon.tpl'}</button>
-                    <input class="search-form__field" type="text" placeholder="Поиск" />
-                    {/set}
-                    {$search}
-                </form>
-            </nav>
+        {'pdoCrumbs' | snippet: [
+            'showHome' => 1,
+            'showAtHome' => 0,
+            'tplWrapper' => '@FILE chunks/bc/wrapper.tpl'
+            'tplCurrent' => '@FILE chunks/bc/current.tpl'
+            'tplHome' => '@FILE chunks/bc/home.tpl'
+            'tpl' => '@FILE chunks/bc/item.tpl'
+        ]}
 
-            {'pdoCrumbs' | snippet: [
-                'showHome' => 1,
-                'showAtHome' => 0,
-                'tplWrapper' => '@FILE chunks/bc/wrapper.tpl'
-                'tplCurrent' => '@FILE chunks/bc/current.tpl'
-                'tplHome' => '@FILE chunks/bc/home.tpl'
-                'tpl' => '@FILE chunks/bc/item.tpl'
-            ]}
-
-            {block 'main'}
-                {$_modx->getChunk('@FILE chunks/blocks/content.tpl', [
-                    'classMod' => 'section_offset_md',
-                ])}
-            {/block}
-        </div>
+        {block 'main'}
+            {$_modx->getChunk('@FILE chunks/blocks/content.tpl', [
+                'classMod' => 'section_offset_md',
+            ])}
+        {/block}
     </div>
-    <div class="footer-holder">
-        <footer class="footer container" itemprop="hasPart" itemscope itemtype="http://schema.org/WPFooter">
+
+    <footer class="footer js-section">
+        <div class="footer__bg tree tree_type_animated js-section-bg"></div>
+        <div class="footer_wrapper container" itemprop="hasPart" itemscope itemtype="http://schema.org/WPFooter">
             <meta itemprop="isFamilyFriendly" content="true">
             <meta itemprop="inLanguage" content="ru">
 
@@ -145,8 +126,7 @@
                 'tpl' => '@FILE chunks/nav/item.tpl'
             ]}
 
-            <div class="footer__nav footer__nav_type_search">
-                <form class="search-form">{$search}</form>                
+            <div class="footer__nav footer__nav_type_search">               
                 {'pdoMenu' | snippet: [
                     'parents' => 0,
                     'resources' => '55,56,54,57',
@@ -156,6 +136,7 @@
                     'tplOuter' => '@INLINE {$wrapper}',
                     'tpl' => '@FILE chunks/nav/item.tpl'
                 ]}
+                <form class="search-form">{$_modx->getChunk('@FILE chunks/form/search-row.tpl')}</form> 
             </div>
 
             <div class="footer__contacts">
@@ -185,37 +166,22 @@
                     </span>
                     {/set}
 
-                    {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
-                        'value' => $phoneRow,
-                        'hasClassMod' => false,
-                        'icon' => 'phone'
-                    ])}
-                    {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
-                        'value' => $_modx->config.default_contacts_subway ~ ', ' ~ $addressRow,
-                        'hasClassMod' => false,
-                        'classMod' => 'contacts__item_fs_sm'
-                        'icon' => 'placemark',
-                        'isRow' => true
-                    ])}
-                    {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
-                        'value' => $mobilePhoneRow,
-                        'hasClassMod' => false,
-                        'icon' => 'phone'
-                    ])}
+                    {foreach [$phoneRow, $mobilePhoneRow, ($_modx->config.default_contacts_subway ~ ', ' ~ $addressRow)] as $phone}
+                        {$_modx->getChunk('@FILE chunks/content/contacts-row.tpl', [
+                            'value' => $phone,
+                            'isRow' => $phone@last,
+                        ])}
+                    {/foreach}
 
                     <span class="contacts__item is-hidden" itemprop="geo" itemscope itemtype="http://schema.org/GeoCoordinates">
                         <meta itemprop="latitude" content="{'default_coords_lat' | config}" />
                         <meta itemprop="longitude" content="{'default_coords_lon' | config}" />
                     </span>
+                    <div class="social social_icons_bordered">{$social}</div>
                 </div>
-                <div class="social social_hidden">{$social}</div>
-                <nav class="footer__nav footer__nav_type_copyright">
-                    <a class="footer__nav-item" href="{57 | url}" content="{57 | url : ['scheme' => 'full']}" itemprop="license">{57 | resource: 'pagetitle'}</a>
-                    <p class="footer__text">© <span itemprop="copyrightYear">{'' | date : 'Y'}</span> Все права защищены</p>
-                </nav>
             </div>
-        </footer>
-    </div>
+        </div>
+    </footer>
 
     {include 'file:chunks/blocks/form.tpl'}
 
