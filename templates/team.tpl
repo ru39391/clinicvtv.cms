@@ -119,7 +119,7 @@
 
         {if $depts_counter > 0}
             {$_modx->getChunk('@FILE chunks/blocks/examples.tpl', [
-                'output' => $_modx->getChunk('@FILE chunks/content/tab-nav-row.tpl', ['output' => $depts_nav])
+                'output' => $_modx->getChunk('@FILE chunks/tabs/tab-nav-row.tpl', ['output' => $depts_nav])
             ])}
         {/if}
 

@@ -1,3 +1,6 @@
+{*
+    // TODO: удалить
+*}
 {set $props = $properties[1].tvs}
 
 <button

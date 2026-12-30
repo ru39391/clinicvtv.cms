@@ -53,7 +53,7 @@
         {set $team_dept = $_modx->getChunk('@FILE chunks/team/btn-toggler.tpl', $dept)}
         {if $_modx->resource.id != 17}
             {$_modx->getChunk('@FILE chunks/blocks/team.tpl', [
-                'output' => $_modx->getChunk('@FILE chunks/content/tab-nav.tpl', ['output' => $team_dept])
+                'output' => $_modx->getChunk('@FILE chunks/tabs/tab-nav.tpl', ['output' => $team_dept])
             ])}
         {/if}
 
@@ -61,7 +61,7 @@
         {if $_modx->resource.id != 17}
             {$_modx->getChunk('@FILE chunks/blocks/examples.tpl', [
                 'classMod' => 'section_margin_bottom',
-                'output' => $_modx->getChunk('@FILE chunks/content/tab-nav-row.tpl', ['output' => $examples_dept])
+                'output' => $_modx->getChunk('@FILE chunks/tabs/tab-nav-row.tpl', ['output' => $examples_dept])
             ])}
         {/if}
     {/if}

@@ -30,5 +30,5 @@
 
     {include 'file:chunks/blocks/examples.tpl'}
 
-    <div class="js-gallery-wrapper"></div>
+    {include 'file:chunks/blocks/gallery.tpl'}
 {/block}

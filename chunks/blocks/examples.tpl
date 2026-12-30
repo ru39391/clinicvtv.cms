@@ -11,9 +11,11 @@
         'limit' => 0,
         'depth' => 0,
         'sortby' => '{"menuindex":"ASC"}',
-        'tplWrapper' => '@FILE chunks/content/tab-nav-row.tpl',
-        'tpl' => '@FILE chunks/examples/btn-toggler.tpl',
-        'classMod' => ' btn-toggler_bg_dark'
+        'tplWrapper' => '@FILE chunks/tabs/tab-nav-row.tpl',
+        'tpl' => '@FILE chunks/tabs/btn-toggler.tpl',
+        'classMod' => 'btn-toggler_bg_dark',
+        'action' => 'examples',
+        'tv' => 'tv_example_category'
     ]}
 {/set}
 

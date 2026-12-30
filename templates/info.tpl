@@ -17,7 +17,7 @@
         'properties' => $dept_id | resource : 'properties',
     ])}
     {$_modx->getChunk('@FILE chunks/blocks/price.tpl', [
-        'output' => $_modx->getChunk('@FILE chunks/content/tab-nav.tpl', ['output' => $price_nav])
+        'output' => $_modx->getChunk('@FILE chunks/tabs/tab-nav.tpl', ['output' => $price_nav])
     ])}
 
     {$_modx->resource.content}
@@ -28,7 +28,7 @@
         'properties' => $dept_id | resource : 'properties',
     ])}
     {$_modx->getChunk('@FILE chunks/blocks/team.tpl', [
-        'output' => $_modx->getChunk('@FILE chunks/content/tab-nav.tpl', ['output' => $team_nav])
+        'output' => $_modx->getChunk('@FILE chunks/tabs/tab-nav.tpl', ['output' => $team_nav])
     ])}
 
     {$_modx->getChunk('@FILE chunks/blocks/testimonials.tpl', ['dept_id' => $dept_id])}

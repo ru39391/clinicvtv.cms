@@ -1,3 +1,6 @@
+{*
+    // TODO: удалить
+*}
 {set $props = $properties[1].tvs}
 {set $name = $props.tv_price_category | handleCategoryData}
 
