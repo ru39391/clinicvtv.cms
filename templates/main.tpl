@@ -3,13 +3,15 @@
 {block 'main'}
     {include 'file:chunks/blocks/promo.tpl'}
 
-    {include 'file:chunks/blocks/content.tpl'}
+    {$_modx->getChunk('@FILE chunks/blocks/content.tpl', [
+        'classMod' => 'container section_py_md content_type_grid',
+    ])}
 
     {include 'file:chunks/blocks/depts.tpl'}
 
-    {include 'file:chunks/blocks/content-section.tpl'}
-
     {include 'file:chunks/blocks/team.tpl'}
+
+    {include 'file:chunks/blocks/price.tpl'}
 
     {'pdoResources' | snippet: [
         'class' => 'testimonialItem',
@@ -24,9 +26,9 @@
         'tpl' => '@FILE chunks/testimonials/item.tpl',
     ]}
 
-    {include 'file:chunks/blocks/examples.tpl'}
+    {include 'file:chunks/blocks/content-section.tpl'}
 
-    {include 'file:chunks/blocks/price.tpl'}
+    {include 'file:chunks/blocks/examples.tpl'}
 
     <div class="js-gallery-wrapper"></div>
 {/block}

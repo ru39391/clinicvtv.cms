@@ -6,5 +6,5 @@
 {if $isUnwrapped}
     {$content}
 {else}
-    <section class="section content {$classMod ?: 'content_offset_px content_type_col'}" itemprop="mainContentOfPage">{$content}</section>
+    <section class="section content {$classMod ?: 'container'}" itemprop="mainContentOfPage">{$content}</section>
 {/if}

@@ -1,3 +1,25 @@
+<div class="section section_type_row container">
+  <div class="section__aside">
+    {$_modx->getChunk('@FILE chunks/content/picture.tpl', [
+      'alt' => $title,
+      'img' => $img,
+      'class' => 'section__img img-fluid',
+      'options' => 'q=100&h=440',
+    ])}
+  </div>
+  <div class="section__wrapper section__wrapper_type_col">
+    <div class="content content_type_divider">{$content}</div>
+    <button
+      class="btn btn-primary btn-md js-nav-link"
+      type="button"
+      data-href="#form"
+    >
+      Записаться на приём
+    </button>
+  </div>
+</div>
+
+[[-
 {set $pic = 'pthumb' | snippet: ['input' => $img, 'options' => 'q=100&h=440']}
 
 {set $startClassMod = $first ? ' section_type_start' : ''}
@@ -56,3 +78,4 @@
 {else}
   {$isBlockquoteVisible ? $blockquoteRow : $sectionRow}
 {/if}
+]]

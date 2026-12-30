@@ -1,0 +1,1 @@
+<div class="section__bg tree js-section-bg {$classMod}">{include 'file:chunks/blocks/tree-bg.tpl'}</div>

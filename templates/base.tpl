@@ -102,11 +102,13 @@
                 'classMod' => 'section_offset_md',
             ])}
         {/block}
+
+        {include 'file:chunks/blocks/form.tpl'}
     </div>
 
     <footer class="footer js-section">
-        <div class="footer__bg tree tree_type_animated js-section-bg"></div>
-        <div class="footer_wrapper container" itemprop="hasPart" itemscope itemtype="http://schema.org/WPFooter">
+        <div class="footer__bg tree tree_type_animated js-section-bg">{include 'file:chunks/blocks/tree-bg.tpl'}</div>
+        <div class="footer_wrapper container zi-2" itemprop="hasPart" itemscope itemtype="http://schema.org/WPFooter">
             <meta itemprop="isFamilyFriendly" content="true">
             <meta itemprop="inLanguage" content="ru">
 
@@ -183,9 +185,8 @@
         </div>
     </footer>
 
-    {include 'file:chunks/blocks/form.tpl'}
-
     {block 'forms'}{/block}
+    {include 'file:chunks/blocks/tree-body.tpl'}
     {$static.js}
 </body>
 </html>
